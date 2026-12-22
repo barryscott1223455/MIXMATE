@@ -184,9 +184,9 @@ footer {
     <input id="accountEmail" type="text" placeholder="you@example.com">
     <label for="accountPassword">Password</label>
     <input id="accountPassword" type="password" placeholder="At least 8 characters">
-    <button onclick="signUp()">Create account</button>
-    <button onclick="logIn()" style="background:#7654d9">Log in</button>
-    <button onclick="logOut()" style="background:#444">Log out</button>
+<button onclick="window.signUp()">Create account</button>
+<button onclick="window.logIn()">Log in</button>
+<button onclick="window.logOut()">Log out</button>
     <p id="accountMessage" class="muted"></p>
   </div>
 </section>
@@ -294,7 +294,7 @@ const SUPABASE_URL = 'https://gczeympjwexoflnccaeg.supabase.co/rest/v1/';
 const SUPABASE_KEY = 'sb_publishable_xTEoNvqQ1kscmlmZLKKKiw_x7LVvgvD';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
+window.supabase = supabase;
 // Test the connection
 async function testSupabaseConnection() {
   const { error } = await supabase.auth.getSession();
