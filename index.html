@@ -359,21 +359,6 @@ window.signUp = async function() {
 };
 
 
-  if (!email || password.length < 8) {
-    message.textContent = 'Enter a valid email and a password of at least 8 characters.';
-    return;
-  }
-
-  const { error } = await supabase.auth.signUp({
-    email: email,
-    password: password
-  });
-
-  message.textContent = error
-    ? error.message
-    : 'Account created! Check your email to confirm your address.';
-};
-
 </script>
 </body>
 </html>
