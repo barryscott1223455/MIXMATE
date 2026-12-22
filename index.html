@@ -314,10 +314,50 @@ async function testSupabaseConnection() {
 
 testSupabaseConnection();  
   
+
 window.signUp = async function() {
   const email = document.getElementById('accountEmail').value.trim();
   const password = document.getElementById('accountPassword').value;
+  const username = document.getElementById('accountUsername').value.trim();
   const message = document.getElementById('accountMessage');
+
+  if (!username || !/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+    message.textContent = 'Username must be 3–20 characters and use only letters, numbers or underscores.';
+    return;
+  }
+
+  if (!email || password.length < 8) {
+    message.textContent = 'Enter a valid email and a password of at least 8 characters.';
+    return;
+  }
+
+  const { data, error } = await supabase.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  if (data.user && data.session) {
+    const { error: profileError } = await supabase
+      .from('profiles')
+      .insert({
+        id: data.user.id,
+        username: username
+      });
+
+    if (profileError) {
+      message.textContent = 'Account created, but profile setup failed: ' + profileError.message;
+      return;
+    }
+  }
+
+  message.textContent = 'Account created! Check your email to confirm your address.';
+};
+
 
   if (!email || password.length < 8) {
     message.textContent = 'Enter a valid email and a password of at least 8 characters.';
