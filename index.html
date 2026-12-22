@@ -358,6 +358,28 @@ window.signUp = async function() {
   message.textContent = 'Account created! Check your email to confirm your address.';
 };
 
+window.logIn = async function() {
+  const email = document.getElementById('accountEmail').value.trim();
+  const password = document.getElementById('accountPassword').value;
+  const message = document.getElementById('accountMessage');
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  message.textContent = error
+    ? error.message
+    : 'Welcome back to MIXMATE!';
+};
+
+window.logOut = async function() {
+  const { error } = await supabase.auth.signOut();
+
+  document.getElementById('accountMessage').textContent =
+    error ? error.message : 'You have logged out.';
+};
+
 
 </script>
 </body>
