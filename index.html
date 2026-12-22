@@ -270,4 +270,24 @@ function addSpotify() {
 }
 </script>
 </body>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'https://gczeympjwexoflnccaeg.supabase.co/rest/v1/';
+const SUPABASE_KEY = 'sb_publishable_xTEoNvqQ1kscmlmZLKKKiw_x7LVvgvD';
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// Test the connection
+async function testSupabaseConnection() {
+  const { error } = await supabase.auth.getSession();
+
+  if (error) {
+    console.error('MIXMATE connection error:', error.message);
+  } else {
+    console.log('MIXMATE connected to Supabase successfully!');
+  }
+}
+
+testSupabaseConnection();  
 </html>
